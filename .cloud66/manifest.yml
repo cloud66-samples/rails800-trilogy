@@ -1,0 +1,19 @@
+# ENG-1652 staging test: the default MySQL group is pinned to 8.0, and a second group named
+# "upgrade" is pinned to 8.4, to replicate from the 8.0 group. The same settings are given for
+# both environment names so the application can be created as either.
+production:
+  mysql:
+    configuration:
+      version: "8.0"
+    groups:
+      upgrade:
+        configuration:
+          version: "8.4"
+staging:
+  mysql:
+    configuration:
+      version: "8.0"
+    groups:
+      upgrade:
+        configuration:
+          version: "8.4"
